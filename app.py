@@ -232,9 +232,9 @@ if st.button("Afficher les prévisions"):
             df['Précipitation (mm)'] = df['Précipitation (mm)'].round(1)
             df['Précipitation convective (mm)'] = df['Précipitation convective (mm)'].round(1)
 
-            # Afficher le tableau avec "Volable ?" juste après "Lieu" et sans "Jour" ni "Heure"
+            # Afficher le tableau avec "Volable ?" juste après "Lieu"
             st.subheader("Prévisions météo")
-            styled_df = df[['Lieu', 'Volable ?', 'Vitesse du vent (km/h)', 'Direction du vent',
+            styled_df = df[['Jour', 'Heure', 'Lieu', 'Volable ?', 'Vitesse du vent (km/h)', 'Direction du vent',
                             'Probabilité de précipitation (%)', 'Précipitation (mm)', 
                             'Précipitation convective (mm)']].style.apply(
                 lambda x: [f"background-color: {'#f9f9f9' if i // 4 % 2 == 0 else '#ffffff'}" for i in range(len(x))], 
